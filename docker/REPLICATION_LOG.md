@@ -172,3 +172,5 @@ Extra analysis of 2026-12-28, made after the scored runs. The criterion and its 
 **PySocialForce.** Neither PyPI release (0.2.1, 1.1.2) nor any commit of the repository since the `[scene]` section exists uses `max_speed_multiplier` from `[scene]`. A few forks do; there `simulator.py` has `PedState(state, groups, self.scene_config)`.
 
 **Speed estimates.** In scenario 2 the speed limit that AToM estimates for Human 1 at the end of rounds 1 to 7 is 0.45, 0.54, 0.68, 0.78, 0.89, 1.02, 1.09 m/s; the simulated speeds are 0.5 to 1.1 m/s in steps of 0.1. In round 8 it is 0.71 (1.2).
+
+**Final test.** Fresh clone of this branch, built without cache in 3 minutes (`--cpus=1.5 --memory=24g`, no GPU). The default demo gives the values of scenario 1 above for AToM, Social Force and constant velocity, and ends with `FAIL (2 of 5 checks)`. The same image with `-e SIGMA_SIDE=1.0 -e METHODS="atom sf_scene cv"` gives the `sigma_side = 1.0` values of scenario 1 again and ends with `FAIL (2 of 4 checks)`. The other scenarios and the neural baselines were not repeated for this test.
